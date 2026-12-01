@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://img.olympics.com; script-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#faf7f1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="IR 2036">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Sign in · IR Module</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/login.css" id="gate-css">
+</head>
+<body>
+  <main class="lg">
+    <div class="lg__brand"><img src="icon-192.png" alt="" width="44" height="44"><div><b>IR Module</b><small>Olympic 2036 · Sandbox</small></div></div>
+    <form class="lg__card" id="f" novalidate>
+      <h1>Sign in</h1>
+      <p class="lg__sub" id="sub">Use the username and password you were given.</p>
+      <label class="lg__f" for="user"><span>Username</span><input id="user" type="text" autocomplete="username" maxlength="60" autocapitalize="none" spellcheck="false" required></label>
+      <label class="lg__f" for="pw"><span>Password</span><input id="pw" type="password" autocomplete="current-password" maxlength="200" required></label>
+      <p class="lg__err" id="err" role="alert" hidden></p>
+      <button class="lg__btn" id="go" type="submit" disabled>Sign in</button>
+    </form>
+    <p class="lg__note"><b>Sandbox.</b> Demo data only: please don't enter real personal or confidential information.</p>
+  </main>
+  <noscript><p class="lg__note">Signing in needs JavaScript.</p></noscript>
+  <script src="js/gate.js"></script>
+</body>
+</html>

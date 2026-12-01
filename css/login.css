@@ -1,0 +1,23 @@
+/* Sign-in page: the app's beige look, on its own so it can be served before signing in. */
+:root { --bg: #faf7f1; --card: #ffffff; --line: #ebe4d6; --line-2: #d9cfbd; --ink: #15191e; --ink-2: #3c4148; --muted: #68645c; --accent: #8a6526; --saffron: #a8470a; --bad: #8f2d2a; --tint-red: #fbecea; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: "Manrope", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+.lg { display: grid; justify-items: center; align-content: center; gap: 18px; min-height: 100vh; padding: 32px 16px; }
+.lg__brand { display: flex; align-items: center; gap: 12px; }
+.lg__brand img { border-radius: 10px; }
+.lg__brand div { display: grid; line-height: 1.1; }
+.lg__brand b { font-family: "Cormorant Garamond", Garamond, serif; font-size: 28px; font-weight: 600; }
+.lg__brand small { margin-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.lg__card { display: grid; gap: 14px; width: min(400px, 100%); padding: 26px 24px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(60, 45, 20, .05), 0 10px 30px rgba(60, 45, 20, .08); }
+.lg__card h1 { margin: 0; font-family: "Cormorant Garamond", Garamond, serif; font-size: 30px; font-weight: 600; }
+.lg__sub { margin: -6px 0 2px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.lg__f { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.lg__f input { height: 46px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: 16px; font-weight: 500; }
+.lg__f input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.lg__err { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--tint-red); color: var(--bad); font-size: 13.5px; font-weight: 600; }
+.lg__btn { height: 48px; margin-top: 4px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.lg__btn:hover { background: #2a3038; }
+.lg__btn:disabled { opacity: .6; cursor: default; }
+.lg__btn[hidden], .lg__err[hidden] { display: none; }
+.lg__note { max-width: 400px; margin: 0; font-size: 12.5px; line-height: 1.5; text-align: center; color: var(--muted); }
+.lg__note b { color: var(--saffron); }
