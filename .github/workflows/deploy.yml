@@ -47,8 +47,13 @@ jobs:
       - name: Print OIDC subject (debug)
         if: ${{ vars.OIDC_DEBUG == '1' }}
         run: |
-          curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" \
-            | jq -r .value | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null | jq '{sub, repository, ref}' >> "$GITHUB_STEP_SUMMARY"
+          TOKEN="$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)"
+          python3 - "$TOKEN" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import sys, json, base64
+          p = sys.argv[1].split('.')[1]; p += '=' * (-len(p) % 4)
+          c = json.loads(base64.urlsafe_b64decode(p))
+          print('```'); print(json.dumps({k: c.get(k) for k in ('sub', 'repository', 'ref', 'job_workflow_ref')}, indent=2)); print('```')
+          PY
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
