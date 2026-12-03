@@ -1,0 +1,29 @@
+# SITE_ADDRESS = ":80" (plain HTTP on the IP) or a domain name (Caddy gets a free HTTPS certificate automatically).
+# Internal-only health site (port 8080 is not published outside the container).
+:8080 {
+	root * /srv
+	file_server
+}
+
+{$SITE_ADDRESS::80} {
+	root * /srv
+	encode gzip
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		-Server
+	}
+	# Always revalidate the shell so a new release shows immediately; the service worker must never be cached.
+	@shell path / /index.html /sw.js /manifest.webmanifest
+	header @shell Cache-Control "no-cache"
+	@static path *.svg *.jpg *.png
+	header @static Cache-Control "public, max-age=604800"
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
